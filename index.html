@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telecom Service Center</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263a55;--text:#e8f0fb;--muted:#9eb0c8;--accent:#42b8ff;--green:#39d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#132b48 0,#08111f 48%);color:var(--text);font-family:Inter,"Noto Sans Bengali",system-ui,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1250px;margin:auto;padding:28px 22px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#27b7ff,#4265ff);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 30px #168dff40}
+h1{font-size:clamp(21px,3vw,30px);margin:0;letter-spacing:.2px}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.pill{border:1px solid #245c53;color:#8cf0cb;background:#0e2c2a;padding:8px 12px;border-radius:999px;font-size:12px;white-space:nowrap}
+.hero{background:linear-gradient(115deg,#142b46,#102039 60%,#152d4a);border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:22px}
+.hero h2{font-size:22px;margin:0 0 8px}.hero p{margin:0 0 18px;color:var(--muted);font-size:14px}
+.searchrow{display:flex;gap:10px}.search{flex:1;min-width:0;background:#091626;border:1px solid #304967;color:var(--text);padding:14px 16px;border-radius:12px;font-size:15px;outline:none}.search:focus,input:focus,select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px #42b8ff20}
+button,.btn{border:0;cursor:pointer;border-radius:11px;padding:11px 15px;font-weight:650;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.18s}
+.primary{background:linear-gradient(135deg,#26b6ff,#536dff);color:white}.secondary{background:#1b304a;color:#dceaff;border:1px solid #314967}.danger{background:#44232c;color:#ffc6ce;border:1px solid #713541}
+button:hover,.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 14px}.toolbar h2{font-size:17px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.section{margin:22px 0 28px}.sectionhead{display:flex;align-items:center;gap:10px;margin-bottom:13px}.sectionhead h3{font-size:16px;margin:0}.count{font-size:11px;color:var(--muted);background:#1b2d44;padding:4px 8px;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px}
+.card{background:linear-gradient(160deg,#13243a,#0e1b2c);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:142px;display:flex;flex-direction:column;justify-content:space-between;gap:15px;box-shadow:0 8px 22px #00000018}
+.cardtop{display:flex;gap:12px;align-items:flex-start}.ico{width:42px;height:42px;border-radius:13px;background:#183b5b;display:grid;place-items:center;font-size:21px;flex-shrink:0}.card h4{font-size:14px;margin:2px 0 5px}.card p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.cardfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.official{font-size:10px;color:#82d9bd}.open{background:#1d75ad;color:#fff;padding:9px 12px}.empty{color:var(--muted);text-align:center;padding:35px;border:1px dashed var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);padding-top:18px;margin-top:36px;color:var(--muted);font-size:11px;line-height:1.7}
+.modal{position:fixed;inset:0;background:#020813c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.dialog{width:min(480px,100%);background:#102037;border:1px solid #34506e;border-radius:18px;padding:22px;box-shadow:0 25px 80px #0009}.dialog h3{margin:0 0 16px}.field{display:block;margin:12px 0}.field span{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid #304967;background:#091626;color:var(--text);border-radius:10px;font:inherit;outline:none}.actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.smallnote{font-size:11px;color:var(--muted);margin-top:10px}
+@media(max-width:600px){.wrap{padding:18px 14px 35px}.top{align-items:flex-start}.pill{font-size:10px}.hero{padding:18px}.searchrow{flex-direction:column}.searchrow button{width:100%}.toolbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">⌘</div><div><h1>TELECOM SERVICE CENTER</h1><div class="sub">আপনার দোকানের সব অনলাইন সার্ভিস এক জায়গায়</div></div></div>
+ <div class="pill">● LOCAL DASHBOARD</div>
+</header>
+<section class="hero">
+ <h2>কোন সার্ভিসটি প্রয়োজন?</h2>
+ <p>সার্ভিস খুঁজুন, এক ক্লিকে অফিসিয়াল পোর্টাল খুলুন, অথবা নিজের প্রয়োজনীয় লিংক যোগ করুন।</p>
+ <div class="searchrow"><input class="search" id="search" type="search" placeholder="সার্ভিসের নাম লিখে খুঁজুন..."><button class="primary" onclick="document.getElementById('search').focus()">⌕ Search</button></div>
+</section>
+<div class="toolbar"><h2>সার্ভিস ডিরেক্টরি</h2><div class="hint">লিংক নতুন ট্যাবে খুলবে · নিজের লিংক এই ব্রাউজারে সেভ থাকবে</div></div>
+<div id="services"></div>
+<footer>
+ <b>ব্যবহারের সতর্কতা:</b> আবেদন করার আগে সংশ্লিষ্ট প্রতিষ্ঠানের সর্বশেষ বিজ্ঞপ্তি, সময়সীমা, ফি ও নির্দেশনা যাচাই করুন। কোনো গ্রাহকের OTP, পাসওয়ার্ড, PIN বা গোপন তথ্য নিজের কাছে সংরক্ষণ করবেন না। এই ড্যাশবোর্ড কোনো সরকারি সেবা প্রদানকারী নয়; এটি শুধু প্রয়োজনীয় ওয়েবসাইটের শর্টকাট।
+</footer>
+</div>
+<div class="modal" id="modal">
+ <div class="dialog">
+  <h3>＋ নতুন সার্ভিস / লিংক যোগ করুন</h3>
+  <label class="field"><span>সার্ভিসের নাম</span><input id="newName" placeholder="যেমন: Passport Application"></label>
+  <label class="field"><span>ওয়েবসাইটের URL</span><input id="newUrl" placeholder="https://example.gov.bd"></label>
+  <label class="field"><span>ক্যাটাগরি</span><select id="newCat"><option>অন্যান্য সার্ভিস</option><option>Govt Job Application</option><option>NU Admission</option><option>BOU Admission</option><option>Private University Admission</option><option>Passport Services</option><option>NID Services</option><option>Birth Certificate Services</option><option>Photo Resize & Print</option><option>Payment Services</option><option>Exam Result</option></select></label>
+  <div class="smallnote">শুধু বিশ্বাসযোগ্য/অফিসিয়াল ওয়েবসাইটের লিংক যোগ করুন। URL অবশ্যই https:// অথবা http:// দিয়ে শুরু হবে।</div>
+  <div class="actions"><button class="secondary" onclick="closeModal()">বাতিল</button><button class="primary" onclick="addService()">সেভ করুন</button></div>
+ </div>
+</div>
+<script>
+const defaults = [
+ {cat:"Govt Job Application",icon:"💼",name:"Alljobs by Teletalk",desc:"বিভিন্ন সরকারি প্রতিষ্ঠানের নিয়োগ বিজ্ঞপ্তি ও আবেদন",url:"https://alljobs.teletalk.com.bd/",tag:"সরকারি/Teletalk"},
+ {cat:"Govt Job Application",icon:"🏛️",name:"BPSC / সরকারি কর্ম কমিশন",desc:"বিসিএস ও BPSC নিয়োগ সংক্রান্ত তথ্য/আবেদন",url:"http://bpsc.teletalk.com.bd/",tag:"সরকারি"},
+ {cat:"NU Admission",icon:"🎓",name:"National University",desc:"জাতীয় বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট ও ভর্তি নোটিশ",url:"https://www.nu.ac.bd/",tag:"অফিসিয়াল"},
+ {cat:"NU Admission",icon:"📝",name:"NU Applicant Login",desc:"ভর্তি/আবেদনকারীর লগইন — প্রোগ্রাম অনুযায়ী পোর্টাল যাচাই করুন",url:"http://app.nu.edu.bd/nu-web/applicantLogin.action",tag:"অফিসিয়াল FAQ-তে উল্লেখিত"},
+ {cat:"NU Admission",icon:"📊",name:"NU Result",desc:"জাতীয় বিশ্ববিদ্যালয়ের ফলাফল",url:"http://result.nu.ac.bd/",tag:"অফিসিয়াল"},
+ {cat:"BOU Admission",icon:"📚",name:"BOU Online Admission (OSAPS)",desc:"বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয়ের অনলাইন ভর্তি আবেদন",url:"https://osapsnew.bou.ac.bd/",tag:"অফিসিয়াল"},
+ {cat:"BOU Admission",icon:"🏫",name:"BOU Admission Information",desc:"চলমান ভর্তি, প্রোগ্রাম ও ভর্তি নির্দেশনা",url:"https://bou.ac.bd/BOU/Admission",tag:"অফিসিয়াল"},
+ {cat:"Private University Admission",icon:"🏢",name:"UGC Approved Private Universities",desc:"অনুমোদিত বেসরকারি বিশ্ববিদ্যালয়ের তালিকা ও ওয়েবসাইট",url:"https://www.ugc-universities.gov.bd/private-universities",tag:"UGC অফিসিয়াল তালিকা"},
+ {cat:"Passport Services",icon:"🛂",name:"e-Passport Application",desc:"নতুন ই-পাসপোর্ট আবেদন ও অনলাইন ফরম",url:"https://www.epassport.gov.bd/",tag:"সরকারি"},
+ {cat:"Passport Services",icon:"🔄",name:"Passport Re-issue / Renewal",desc:"পাসপোর্ট রিইস্যু/নবায়নের নির্দেশনা ও আবেদন",url:"https://www.epassport.gov.bd/",tag:"সরকারি"},
+ {cat:"Passport Services",icon:"🔎",name:"Passport Application Status",desc:"পাসপোর্ট আবেদনের অগ্রগতি যাচাই",url:"https://www.epassport.gov.bd/",tag:"সরকারি"},
+ {cat:"NID Services",icon:"🆕",name:"New NID Application",desc:"নতুন ভোটার নিবন্ধন ও জাতীয় পরিচয়পত্রের আবেদন সংক্রান্ত সেবা",url:"https://services.nidw.gov.bd/nid-pub/",tag:"নির্বাচন কমিশন"},
+ {cat:"NID Services",icon:"✏️",name:"NID Correction",desc:"জাতীয় পরিচয়পত্রের তথ্য সংশোধনের আবেদন",url:"https://services.nidw.gov.bd/nid-pub/",tag:"নির্বাচন কমিশন"},
+ {cat:"NID Services",icon:"♻️",name:"NID Re-issue / Lost Card",desc:"হারানো বা নষ্ট NID পুনরায় পাওয়ার আবেদন",url:"https://services.nidw.gov.bd/nid-pub/",tag:"নির্বাচন কমিশন"},
+ {cat:"NID Services",icon:"⬇️",name:"NID Download",desc:"অনলাইনে NID কপি ডাউনলোড",url:"https://services.nidw.gov.bd/nid-pub/",tag:"নির্বাচন কমিশন"},
+ {cat:"NID Services",icon:"🪪",name:"NID Information Verification",desc:"NID সংক্রান্ত তথ্য ও অ্যাকাউন্ট সেবা",url:"https://services.nidw.gov.bd/nid-pub/",tag:"নির্বাচন কমিশন"},
+ {cat:"Birth Certificate Services",icon:"👶",name:"New Birth Registration",desc:"নতুন জন্ম নিবন্ধনের অনলাইন আবেদন",url:"https://bdris.gov.bd/br/application",tag:"সরকারি"},
+ {cat:"Birth Certificate Services",icon:"✏️",name:"Birth Registration Correction",desc:"জন্ম নিবন্ধনের নাম, জন্মতারিখ ও অন্যান্য তথ্য সংশোধনের আবেদন",url:"https://bdris.gov.bd/br/correction",tag:"সরকারি"},
+ {cat:"Birth Certificate Services",icon:"🔎",name:"Birth Certificate Verification",desc:"জন্ম নিবন্ধন নম্বর ও জন্মতারিখ দিয়ে তথ্য যাচাই",url:"https://everify.bdris.gov.bd/",tag:"সরকারি"},
+ {cat:"Photo Resize & Print",icon:"🖼️",name:"Photopea",desc:"ব্রাউজারে ছবি এডিট/ক্রপ/রিসাইজ — আপলোডের আগে ফাইল যাচাই করুন",url:"https://www.photopea.com/",tag:"থার্ড-পার্টি টুল"},
+ {cat:"Photo Resize & Print",icon:"🖨️",name:"Print dialog help",desc:"কম্পিউটারের Print ডায়ালগ খুলতে Ctrl + P চাপুন",url:"",tag:"ব্রাউজার শর্টকাট",local:true},
+ {cat:"Payment Services",icon:"💳",name:"bKash Merchant",desc:"দোকানের জন্য bKash Merchant Account তথ্য/আবেদন",url:"https://www.bkash.com/en/business/merchant",tag:"bKash অফিসিয়াল"},
+ {cat:"Payment Services",icon:"📱",name:"bKash Business Dashboard",desc:"ব্যবসায়িক পেমেন্ট লিংক ও লেনদেন ব্যবস্থাপনা",url:"https://business.bkash.com/",tag:"bKash অফিসিয়াল"},
+ {cat:"Exam Result",icon:"📄",name:"Education Board Results",desc:"SSC, HSC ও সমমান পরীক্ষার ফলাফল",url:"https://www.educationboardresults.gov.bd/v2/home",tag:"সরকারি"},
+ {cat:"Exam Result",icon:"🎓",name:"BOU Results",desc:"বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয়ের ফলাফল ও নোটিশ",url:"https://bou.ac.bd/",tag:"অফিসিয়াল"},
+ {cat:"অন্যান্য সার্ভিস",icon:"🌐",name:"Bangladesh National Portal",desc:"সরকারি দপ্তর ও নাগরিক সেবার তথ্য",url:"https://bangladesh.gov.bd/",tag:"সরকারি"},
+ {cat:"অন্যান্য সার্ভিস",icon:"🏛️",name:"UGC Bangladesh",desc:"বিশ্ববিদ্যালয় সংক্রান্ত তথ্য ও অনুমোদন",url:"https://ugc.gov.bd/",tag:"সরকারি"}
+];
+const categories=["Govt Job Application","NU Admission","BOU Admission","Private University Admission","Passport Services","NID Services","Birth Certificate Services","Photo Resize & Print","Payment Services","Exam Result","অন্যান্য সার্ভিস"];
+const icons={"Govt Job Application":"💼","NU Admission":"🎓","BOU Admission":"📚","Private University Admission":"🏢","NID & Birth Certificate":"🪪","Passport Services":"🛂","NID Services":"🪪","Birth Certificate Services":"👶","Photo Resize & Print":"🖼️","Payment Services":"💳","Exam Result":"📄","অন্যান্য সার্ভিস":"🌐"};
+let custom=JSON.parse(localStorage.getItem("telecomCustomLinks")||"[]");
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function allItems(){return [...defaults,...custom]}
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();let out="";
+ categories.forEach(cat=>{
+  const items=allItems().filter(x=>x.cat===cat && (x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q));
+  if(!items.length && q)return;
+  out+=`<section class="section"><div class="sectionhead"><h3>${esc(cat)}</h3><span class="count">${items.length} টি সার্ভিস</span>${cat==="অন্যান্য সার্ভিস"?'<span style="margin-left:auto"></span><button class="secondary" onclick="openModal()">＋ লিংক যোগ</button>':''}</div><div class="grid">`;
+  items.forEach(x=>{
+   const isCustom=!!x.custom;
+   out+=`<article class="card"><div class="cardtop"><div class="ico">${esc(x.icon||icons[cat]||"🔗")}</div><div><h4>${esc(x.name)}</h4><p>${esc(x.desc||"নিজস্ব সংযুক্ত লিংক")}</p></div></div><div class="cardfoot"><span class="official">${esc(x.tag||"নিজস্ব লিংক")}</span><div style="display:flex;gap:6px"><button class="open" onclick="${x.local?'window.print()':`openLink('${encodeURIComponent(x.url||"")}')`}">খুলুন ↗</button>${isCustom?`<button class="danger" title="Delete" onclick="removeService('${x.id}')">×</button>`:""}</div></div></article>`;
+  });
+  out+="</div></section>";
+ });
+ if(!out)out='<div class="empty">কোনো সার্ভিস পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</div>';
+ document.getElementById("services").innerHTML=out;
+}
+function openLink(encoded){const u=decodeURIComponent(encoded);if(u)window.open(u,"_blank","noopener,noreferrer");}
+function openModal(){document.getElementById("modal").classList.add("show");document.getElementById("newName").focus()}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function addService(){
+ const name=document.getElementById("newName").value.trim(),url=document.getElementById("newUrl").value.trim(),cat=document.getElementById("newCat").value;
+ if(!name||!url){alert("সার্ভিসের নাম ও URL দিন।");return}
+ try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw 0;}catch(e){alert("সঠিক URL দিন (https:// বা http:// দিয়ে শুরু)।");return}
+ custom.push({id:Date.now().toString(),custom:true,cat,name,url,desc:"নিজে যোগ করা লিংক",tag:"নিজস্ব লিংক",icon:icons[cat]||"🔗"});
+ localStorage.setItem("telecomCustomLinks",JSON.stringify(custom));
+ document.getElementById("newName").value="";document.getElementById("newUrl").value="";closeModal();render();
+}
+function removeService(id){if(confirm("এই লিংকটি মুছে ফেলবেন?")){custom=custom.filter(x=>x.id!==id);localStorage.setItem("telecomCustomLinks",JSON.stringify(custom));render()}}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+render();
+</script>
+</body>
+</html>
